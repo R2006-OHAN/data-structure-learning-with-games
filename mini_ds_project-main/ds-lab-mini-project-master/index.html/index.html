@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5fbff">
+    <title>DSA Visualizer | Learn by Seeing</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="DSA Visualizer home">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>DSA <span class="brand-light">Visualizer</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="#topics">Explore</a>
+            <a href="#how-it-works">How it works</a>
+            <a class="nav-game" href="topics/games.html">Play Games <span aria-hidden="true">↗</span></a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> A hands-on way to learn DSA</span>
+            <h1>Data Structures,<br><span>Made Simple</span></h1>
+            <p>Explore core concepts through interactive visualizations. Follow every pointer, operation, and change—one step at a time.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#topics">Explore lessons <span aria-hidden="true">→</span></a>
+                <a class="button button-secondary" href="topics/games.html">Play a learning game</a>
+            </div>
+            <p class="student-name">STUDENT NAME: <span>ROHAN</span></p>
+            <div class="hero-note">
+                <span class="note-check" aria-hidden="true">✓</span>
+                No setup required <span class="note-divider">·</span> Learn at your own pace
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <figure class="photo-main">
+                <img src="assets/images/students-collaborating.jpg" alt="Students learning together around a laptop" fetchpriority="high">
+                <figcaption>
+                    <span class="photo-label">LEARN TOGETHER</span>
+                    <strong>Ideas grow when we share them.</strong>
+                </figcaption>
+            </figure>
+            <figure class="photo-secondary">
+                <img src="assets/images/study-workspace.jpg" alt="A bright shared study desk with laptops and notebooks">
+            </figure>
+            <span class="photo-note note-top">Study <span aria-hidden="true">✦</span> Practice</span>
+            <a class="photo-credit" href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Photos via Unsplash</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="lesson-section" id="topics" aria-labelledby="topics-heading">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">YOUR LEARNING PATH</span>
+                    <h2 id="topics-heading">Explore lessons</h2>
+                    <p class="section-description">Choose a concept and see how it works in motion.</p>
+                </div>
+                <div class="lesson-search">
+                    <label class="visually-hidden" for="topic-search">Search data structure lessons</label>
+                    <span class="search-icon" aria-hidden="true"></span>
+                    <input id="topic-search" type="search" placeholder="Search lessons" autocomplete="off">
+                    <kbd>/</kbd>
+                </div>
+            </div>
+
+            <div class="lesson-toolbar">
+                <span>All lessons</span>
+                <span id="topic-count" class="topic-count" aria-live="polite"></span>
+            </div>
+            <div class="topic-grid" id="topics-grid"></div>
+            <p id="empty-state" class="empty-state" hidden>No lessons match that search. Try another topic.</p>
+        </section>
+
+        <section class="learning-strip" id="how-it-works" aria-label="How the lessons work">
+            <div class="strip-icon" aria-hidden="true">↻</div>
+            <div>
+                <strong>See the idea. Try the operation. Understand the why.</strong>
+                <p>Each lesson turns an abstract data structure into a visual, interactive example.</p>
+            </div>
+            <a href="#topics">Choose a lesson <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer>
+        <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>DSA <span class="brand-light">Visualizer</span></span>
+        </a>
+        <p>Learn. Practice. Understand.</p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

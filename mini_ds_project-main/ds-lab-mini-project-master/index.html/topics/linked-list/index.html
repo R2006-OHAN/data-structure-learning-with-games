@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singly Linked Train | DSA Visualizer</title>
+    <link rel="stylesheet" href="linked-list.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="../../index.html">DSA <span>Visualizer</span></a>
+        <a class="back-link" href="../../index.html">Back to learning</a>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow">One node points to the next</p>
+            <h1>All Aboard the Linked List</h1>
+            <p>Think of a linked list as a train: each carriage stores cargo and points to the next. Follow the links from <strong>HEAD</strong> until you reach <strong>NULL</strong>.</p>
+        </section>
+
+        <section class="linked-demo" aria-label="Singly linked train visualization">
+            <div class="train-scene">
+                <div class="scene-sign">
+                    <span class="signal-light" aria-hidden="true"></span>
+                    <span>ONE-WAY CARGO EXPRESS</span>
+                    <small>SINGLY LINKED · NO LOOP BACK</small>
+                </div>
+
+                <div class="train-board">
+                    <div class="train-heading">
+                        <span>TRAIN TRACK</span>
+                        <span class="node-count" id="node-count">0 carriages</span>
+                    </div>
+                    <div class="direction-note">
+                        <span>START · HEAD</span>
+                        <span>FOLLOW POINTERS THIS WAY →</span>
+                    </div>
+
+                    <div class="train-viewport" tabindex="0" aria-label="Scroll horizontally to follow the linked train">
+                        <div class="train-track" id="train-track">
+                            <div class="engine" aria-label="Train engine represents HEAD">
+                                <span class="engine-smoke" aria-hidden="true"></span>
+                                <span class="engine-window" aria-hidden="true"></span>
+                                <span class="engine-label">HEAD</span>
+                                <span class="engine-wheel wheel-one" aria-hidden="true"></span>
+                                <span class="engine-wheel wheel-two" aria-hidden="true"></span>
+                            </div>
+                            <div class="head-pointer" aria-hidden="true">→</div>
+                            <div id="list" class="carriages" role="list" aria-label="Linked train carriages"></div>
+                        </div>
+                    </div>
+                    <div class="live-preview" aria-live="polite">
+                        <span class="preview-label">LIVE INPUT PREVIEW</span>
+                        <span id="typing-preview">Choose an operation and type to preview your cargo here.</span>
+                    </div>
+                    <div class="rail" aria-hidden="true"><span></span><span></span></div>
+                    <p class="scene-caption">Each carriage has cargo (data) and a one-way pointer to the next node.</p>
+                </div>
+            </div>
+
+            <aside class="control-panel">
+                <span class="panel-tag">LINKED LIST OPERATIONS</span>
+                <h2>Manage train cars</h2>
+                <p class="control-help">Add cargo, insert or remove a carriage by position, or search for cargo.</p>
+
+                <div class="operation-tabs" role="tablist" aria-label="Choose a linked-list operation">
+                    <button class="operation-tab is-active" id="append-tab" type="button" role="tab" aria-selected="true" aria-controls="append-form" data-form="append-form">Add end</button>
+                    <button class="operation-tab" id="insert-tab" type="button" role="tab" aria-selected="false" aria-controls="insert-form" data-form="insert-form">Insert</button>
+                    <button class="operation-tab" id="delete-tab" type="button" role="tab" aria-selected="false" aria-controls="delete-form" data-form="delete-form">Delete</button>
+                    <button class="operation-tab" id="search-tab" type="button" role="tab" aria-selected="false" aria-controls="search-form" data-form="search-form">Search</button>
+                </div>
+
+                <form id="append-form" class="operation-form is-active" role="tabpanel" aria-labelledby="append-tab">
+                    <label for="append-value">Add to the end</label>
+                    <div class="input-row">
+                        <input type="text" id="append-value" maxlength="24" placeholder="Cargo name" autocomplete="off">
+                        <button class="button button-append" type="submit">Append</button>
+                    </div>
+                </form>
+
+                <form id="insert-form" class="operation-form" role="tabpanel" aria-labelledby="insert-tab" hidden>
+                    <label for="insert-value">Insert at position</label>
+                    <div class="input-row">
+                        <input type="text" id="insert-value" maxlength="24" placeholder="Cargo name" autocomplete="off">
+                        <input type="number" id="insert-position" min="1" placeholder="#" aria-label="Position to insert">
+                        <button class="button button-insert" type="submit">Insert</button>
+                    </div>
+                </form>
+
+                <form id="delete-form" class="operation-form" role="tabpanel" aria-labelledby="delete-tab" hidden>
+                    <label for="delete-position">Delete by position</label>
+                    <div class="input-row">
+                        <input type="number" id="delete-position" min="1" placeholder="Position" aria-label="Position to delete">
+                        <button class="button button-delete" type="submit">Delete node</button>
+                    </div>
+                </form>
+
+                <form id="search-form" class="operation-form" role="tabpanel" aria-labelledby="search-tab" hidden>
+                    <label for="search-value">Search cargo</label>
+                    <div class="input-row">
+                        <input type="text" id="search-value" maxlength="24" placeholder="Cargo name" autocomplete="off">
+                        <button class="button button-search" type="submit">Search</button>
+                    </div>
+                </form>
+
+                <p id="message" class="message" role="status" aria-live="polite"></p>
+
+                <div class="list-rule">
+                    <span class="rule-icon" aria-hidden="true">NEXT</span>
+                    <span><strong>Singly linked</strong><br>Links only move forward. The final node points to NULL.</span>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="linked-list.js"></script>
+</body>
+</html>

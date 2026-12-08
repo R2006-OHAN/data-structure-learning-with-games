@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AVL Tree Visualizer</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f1f5f9;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #1d4ed8;
+}
+
+input {
+    padding: 12px;
+    font-size: 16px;
+    width: 180px;
+}
+
+button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+#message {
+    color: green;
+    font-weight: bold;
+}
+
+#tree {
+    background: white;
+    margin-top: 20px;
+    min-height: 350px;
+    overflow: auto;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+svg {
+    display: block;
+    margin: auto;
+}
+
+.line {
+    stroke: #555;
+    stroke-width: 2;
+}
+
+.node {
+    fill: #2563eb;
+    stroke: #1e40af;
+    stroke-width: 2;
+}
+
+.value {
+    fill: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-anchor: middle;
+}
+
+.bf {
+    fill: white;
+    font-size: 11px;
+    text-anchor: middle;
+}
+
+.info {
+    margin-top: 20px;
+    color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<h1>AVL Tree Visualizer</h1>
+
+<p>Insert numbers and see AVL Tree balancing automatically.</p>
+
+<input type="number" id="number" placeholder="Enter number">
+
+<button onclick="insertNumber()">Insert</button>
+
+<button onclick="resetTree()">Reset</button>
+
+<h3 id="message">Enter a number to start</h3>
+
+<h2>AVL Tree</h2>
+
+<div id="tree">
+    Tree is empty
+</div>
+
+<div class="info">
+    <p><b>Balance Factor (BF) = Height of Left - Height of Right</b></p>
+    <p>Allowed BF values: -1, 0, +1</p>
+</div>
+
+<script>
+
+// AVL NODE
+class Node {
+    constructor(value) {
+        this.value = value;
+        this.left = null;
+        this.right = null;
+        this.height = 1;
+        this.bf = 0;
+    }
+}
+
+let root = null;
+
+// HEIGHT
+function height(node) {
+    return node ? node.height : 0;
+}
+
+// UPDATE HEIGHT AND BF
+function update(node) {
+
+    node.height = 1 + Math.max(
+        height(node.left),
+        height(node.right)
+    );
+
+    node.bf = height(node.left) - height(node.right);
+}
+
+// RIGHT ROTATION
+function rightRotate(y) {
+
+    let x = y.left;
+    let temp = x.right;
+
+    x.right = y;
+    y.left = temp;
+
+    update(y);
+    update(x);
+
+    return x;
+}
+
+// LEFT ROTATION
+function leftRotate(x) {
+
+    let y = x.right;
+    let temp = y.left;
+
+    y.left = x;
+    x.right = temp;
+
+    update(x);
+    update(y);
+
+    return y;
+}
+
+// INSERT NODE
+function insert(node, value) {
+
+    if (node === null) {
+        return new Node(value);
+    }
+
+    if (value < node.value) {
+        node.left = insert(node.left, value);
+    }
+
+    else if (value > node.value) {
+        node.right = insert(node.right, value);
+    }
+
+    else {
+        return node;
+    }
+
+    update(node);
+
+    // LL CASE
+    if (node.bf > 1 && value < node.left.value) {
+        return rightRotate(node);
+    }
+
+    // RR CASE
+    if (node.bf < -1 && value > node.right.value) {
+        return leftRotate(node);
+    }
+
+    // LR CASE
+    if (node.bf > 1 && value > node.left.value) {
+        node.left = leftRotate(node.left);
+        return rightRotate(node);
+    }
+
+    // RL CASE
+    if (node.bf < -1 && value < node.right.value) {
+        node.right = rightRotate(node.right);
+        return leftRotate(node);
+    }
+
+    return node;
+}
+
+// SEARCH NODE
+function search(node, value) {
+
+    if (!node) return false;
+
+    if (node.value === value) return true;
+
+    if (value < node.value) {
+        return search(node.left, value);
+    }
+
+    return search(node.right, value);
+}
+
+// INSERT BUTTON
+function insertNumber() {
+
+    let input = document.getElementById("number");
+    let message = document.getElementById("message");
+
+    if (input.value.trim() === "") {
+        message.innerText = "Please enter a number!";
+        return;
+    }
+
+    let value = Number(input.value);
+
+    if (!Number.isSafeInteger(value)) {
+        message.innerText = "Enter a valid whole number!";
+        return;
+    }
+
+    if (search(root, value)) {
+        message.innerText = "Number already exists!";
+        return;
+    }
+
+    root = insert(root, value);
+
+    message.innerText = value + " inserted successfully!";
+
+    input.value = "";
+
+    displayTree();
+}
+
+// DRAW TREE
+function displayTree() {
+
+    let container = document.getElementById("tree");
+
+    if (!root) {
+        container.innerHTML = "Tree is empty";
+        return;
+    }
+
+    let nodes = [];
+    let index = 0;
+
+    // Assign positions using inorder traversal
+    function setPosition(node, depth) {
+
+        if (!node) return;
+
+        setPosition(node.left, depth + 1);
+
+        node.x = 60 + index * 90;
+        node.y = 60 + depth * 100;
+
+        index++;
+
+        nodes.push(node);
+
+        setPosition(node.right, depth + 1);
+    }
+
+    setPosition(root, 0);
+
+    let width = Math.max(500, index * 90 + 60);
+    let maxDepth = Math.max(...nodes.map(n => n.y));
+    let svgHeight = maxDepth + 80;
+
+    let svg = `
+    <svg width="${width}" height="${svgHeight}"
+         viewBox="0 0 ${width} ${svgHeight}">
+    `;
+
+    // DRAW LINES
+    function drawLines(node) {
+
+        if (!node) return;
+
+        if (node.left) {
+
+            svg += `
+            <line class="line"
+            x1="${node.x}" y1="${node.y}"
+            x2="${node.left.x}" y2="${node.left.y}" />
+            `;
+
+            drawLines(node.left);
+        }
+
+        if (node.right) {
+
+            svg += `
+            <line class="line"
+            x1="${node.x}" y1="${node.y}"
+            x2="${node.right.x}" y2="${node.right.y}" />
+            `;
+
+            drawLines(node.right);
+        }
+    }
+
+    drawLines(root);
+
+    // DRAW NODES WITH BF
+    nodes.forEach(node => {
+
+        svg += `
+        <circle class="node"
+        cx="${node.x}" cy="${node.y}" r="27" />
+
+        <text class="value"
+        x="${node.x}" y="${node.y - 3}">
+        ${node.value}
+        </text>
+
+        <text class="bf"
+        x="${node.x}" y="${node.y + 13}">
+        BF: ${node.bf}
+        </text>
+        `;
+    });
+
+    svg += "</svg>";
+
+    container.innerHTML = svg;
+}
+
+// RESET BUTTON
+function resetTree() {
+
+    root = null;
+
+    document.getElementById("tree").innerHTML = "Tree is empty";
+
+    document.getElementById("message").innerText =
+        "Tree has been reset!";
+}
+
+// ENTER KEY
+document.getElementById("number").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        insertNumber();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

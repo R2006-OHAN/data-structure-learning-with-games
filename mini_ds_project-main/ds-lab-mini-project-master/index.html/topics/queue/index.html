@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Counter Queue | DSA Visualizer</title>
+    <link rel="stylesheet" href="queue.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="../../index.html">DSA <span>Visualizer</span></a>
+        <a class="back-link" href="../../index.html">Back to learning</a>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow">A real-world queue</p>
+            <h1>Ticket Counter</h1>
+            <p>People wait in line for tickets. The person who joins first gets served first: <strong>First In, First Out (FIFO)</strong>.</p>
+        </section>
+
+        <section class="queue-demo" aria-label="Interactive ticket counter queue">
+            <div class="scene">
+                <div class="scene-sign">
+                    <span class="sign-dot" aria-hidden="true"></span>
+                    <span>CITY TICKET CENTER</span>
+                    <small>NOW SERVING</small>
+                </div>
+
+                <div class="ticket-floor">
+                    <section class="ticket-booth" aria-label="Ticket counter">
+                        <div class="booth-top">TICKET COUNTER</div>
+                        <div class="booth-window">
+                            <span class="window-label">JUST SERVED</span>
+                            <div id="serving-person" class="serving-person"></div>
+                            <div id="issued-ticket" class="ticket-slip"></div>
+                        </div>
+                        <div class="booth-front">
+                            <span>COLLECT HERE</span>
+                        </div>
+                    </section>
+
+                    <section class="queue-lane" aria-label="Waiting line">
+                        <div class="lane-heading">
+                            <span>WAITING LINE</span>
+                            <span class="queue-size" id="queue-size">0 waiting</span>
+                        </div>
+                        <div class="line-directions">
+                            <span>← NEXT AT COUNTER</span>
+                            <span>JOIN THE LINE →</span>
+                        </div>
+                        <div class="line-floor">
+                            <div id="queue" class="people-line" role="list" aria-label="People waiting in line"></div>
+                        </div>
+                        <p class="lane-tip">The next person in line is closest to the ticket counter.</p>
+                    </section>
+                </div>
+            </div>
+
+            <aside class="control-panel">
+                <span class="panel-tag">QUEUE CONTROLS</span>
+                <h2>Manage the line</h2>
+                <p class="control-help">Add a person to the back or serve the person at the front.</p>
+
+                <form id="visitor-form">
+                    <label for="visitor-name">Person's name <span>(optional)</span></label>
+                    <input type="text" id="visitor-name" maxlength="24" placeholder="e.g. Jordan" autocomplete="off">
+                    <button class="button button-enqueue" type="submit">＋ Enqueue · Join line</button>
+                </form>
+
+                <div class="secondary-actions">
+                    <button class="button button-dequeue" id="dequeue-button" type="button" onclick="dequeue()">Dequeue · Issue ticket</button>
+                    <button class="button button-front" type="button" onclick="front()">Show next person</button>
+                </div>
+
+                <p id="message" class="message" role="status" aria-live="polite"></p>
+
+                <div class="queue-rule">
+                    <span class="rule-icon" aria-hidden="true">FIFO</span>
+                    <span><strong>First In, First Out</strong><br>The first person to join is served first.</span>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="queue.js"></script>
+</body>
+</html>

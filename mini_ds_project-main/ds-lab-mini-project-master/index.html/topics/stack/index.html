@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textbook Stack | DSA Visualizer</title>
+    <link rel="stylesheet" href="stack.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="../../index.html">DSA <span>Visualizer</span></a>
+        <a class="back-link" href="../../index.html">Back to learning</a>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow">A familiar example of a data structure</p>
+            <h1>Stack of Books</h1>
+            <p>Books are placed one on top of another. You can only take the top book first: the <strong>last book added is the first book removed</strong>.</p>
+        </section>
+
+        <section class="stack-demo" aria-label="Interactive textbook stack">
+            <div class="stack-view">
+                <div class="stack-heading">
+                    <span>YOUR BOOK STACK</span>
+                    <span class="capacity" id="capacity">0 / 100 books</span>
+                </div>
+                <p class="top-hint">TOP OF STACK · LAST BOOK ADDED</p>
+                <div class="stack-stage">
+                    <div id="stack" class="book-stack" aria-label="Stacked books"></div>
+                    <div class="stack-base" aria-hidden="true"></div>
+                </div>
+                <p class="stack-caption">Add books to the top. Remove only the book at the top.</p>
+            </div>
+
+            <aside class="control-panel">
+                <span class="panel-tag">TRY IT YOURSELF</span>
+                <h2>Manage the stack</h2>
+                <p class="control-help">Give a book a title, then push it onto the stack.</p>
+
+                <form id="book-form">
+                    <label for="book-title">Book title <span>(optional)</span></label>
+                    <input type="text" id="book-title" maxlength="30" placeholder="e.g. Data Structures" autocomplete="off">
+                    <button class="button button-add" type="submit">Push book onto stack</button>
+                </form>
+
+                <div class="secondary-actions">
+                    <button class="button button-remove" type="button" onclick="pop()">Pop top book</button>
+                    <button class="button button-peek" type="button" onclick="peek()">Peek at top book</button>
+                </div>
+
+                <p id="message" class="message" role="status" aria-live="polite">The stack is empty. Add a book to begin.</p>
+
+                <div class="stack-rule">
+                    <span class="rule-icon" aria-hidden="true">LIFO</span>
+                    <span><strong>Last In, First Out</strong><br>The last book added is the first one removed.</span>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="stack.js"></script>
+</body>
+</html>

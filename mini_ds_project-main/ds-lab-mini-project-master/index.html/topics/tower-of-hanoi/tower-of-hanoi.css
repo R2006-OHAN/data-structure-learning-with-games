@@ -1,0 +1,42 @@
+
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #fff7ed;
+    padding: 25px;
+}
+input, button {
+    padding: 10px;
+    margin: 8px;
+}
+button {
+    background: #ea580c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#towers {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin: 40px auto;
+    max-width: 900px;
+}
+.tower {
+    width: 30%;
+    min-height: 250px;
+    background: #fed7aa;
+    border-bottom: 10px solid #78350f;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding-bottom: 10px;
+}
+.disk {
+    height: 25px;
+    border-radius: 15px;
+    background: #ea580c;
+    margin: 2px;
+    color: white;
+}

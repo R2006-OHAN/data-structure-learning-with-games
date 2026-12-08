@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tree Traversal</title>
+<link rel="stylesheet" href="tree-traversal.css">
+</head>
+<body>
+<h1>Binary Tree Traversal</h1>
+<p>Insert nodes and explore the three depth-first traversal methods.</p>
+
+<input type="number" id="value" placeholder="Enter node value">
+<button onclick="insert()">Insert Node</button>
+
+<h2>Traversal Operations</h2>
+<button onclick="showTraversal('preorder')">Preorder</button>
+<button onclick="showTraversal('inorder')">Inorder</button>
+<button onclick="showTraversal('postorder')">Postorder</button>
+<button onclick="showTraversal('levelorder')">Level Order</button>
+
+<h3>Tree Nodes</h3>
+<div id="tree"></div>
+
+<h3>Traversal Result</h3>
+<div id="result"></div>
+
+<a href="../../index.html">Back Home</a>
+<script src="tree-traversal.js"></script>
+</body>
+</html>

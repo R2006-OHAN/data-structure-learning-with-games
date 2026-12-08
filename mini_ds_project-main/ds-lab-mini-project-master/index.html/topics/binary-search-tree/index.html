@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Binary Search Tree</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff7ed;
+    text-align: center;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+h1 {
+    color: black;
+    margin-bottom: 25px;
+}
+
+p {
+    font-size: 18px;
+}
+
+.controls {
+    margin: 25px auto;
+}
+
+input {
+    padding: 14px;
+    width: 230px;
+    font-size: 16px;
+    border: 1px solid #888;
+    border-radius: 4px;
+}
+
+button {
+    padding: 14px 18px;
+    margin: 5px;
+    background: #c2410c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #9a3412;
+}
+
+#message {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 25px;
+}
+
+#treeContainer {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px auto;
+    min-height: 250px;
+}
+
+#treeContainer svg {
+    display: block;
+    margin: auto;
+}
+
+.node-circle {
+    fill: #ea580c;
+    stroke: #9a3412;
+    stroke-width: 2;
+}
+
+.node-text {
+    fill: white;
+    font-size: 17px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.tree-line {
+    stroke: #444;
+    stroke-width: 2;
+}
+
+#inorderResult {
+    font-size: 18px;
+    font-weight: bold;
+    color: #9a3412;
+}
+
+.back {
+    display: inline-block;
+    margin: 25px;
+    font-size: 18px;
+    color: blue;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Binary Search Tree</h1>
+
+<p>Left child is smaller and right child is larger than the parent.</p>
+
+<div class="controls">
+
+    <input type="number" id="value"
+           placeholder="Enter value">
+
+    <button onclick="insertValue()">Insert</button>
+
+    <button onclick="deleteValue()">Delete</button>
+
+    <button onclick="searchValue()">Search</button>
+
+    <button onclick="inorder()">Inorder</button>
+
+</div>
+
+<div id="message">Enter a number to start</div>
+
+<div id="treeContainer">
+    Tree is empty
+</div>
+
+<div id="inorderResult"></div>
+
+<a href="index.html" class="back">Back Home</a>
+
+<script>
+
+// NODE CLASS
+
+class Node {
+
+    constructor(value) {
+        this.value = value;
+        this.left = null;
+        this.right = null;
+    }
+
+}
+
+let root = null;
+
+
+// INSERT FUNCTION
+
+function insert(node, value) {
+
+    if (node === null) {
+        return new Node(value);
+    }
+
+    if (value < node.value) {
+        node.left = insert(node.left, value);
+    }
+
+    else if (value > node.value) {
+        node.right = insert(node.right, value);
+    }
+
+    return node;
+}
+
+
+// INSERT BUTTON
+
+function insertValue() {
+
+    let input = document.getElementById("value");
+    let value = Number(input.value);
+
+    if (input.value.trim() === "" ||
+        !Number.isSafeInteger(value)) {
+
+        showMessage("Please enter a valid number!");
+        return;
+    }
+
+    if (find(root, value)) {
+        showMessage("Number already exists!");
+        return;
+    }
+
+    root = insert(root, value);
+
+    showMessage("Inserted: " + value);
+
+    input.value = "";
+
+    displayTree();
+}
+
+
+// SEARCH FUNCTION
+
+function find(node, value) {
+
+    if (node === null) {
+        return false;
+    }
+
+    if (node.value === value) {
+        return true;
+    }
+
+    if (value < node.value) {
+        return find(node.left, value);
+    }
+
+    return find(node.right, value);
+}
+
+
+// SEARCH BUTTON
+
+function searchValue() {
+
+    let input = document.getElementById("value");
+
+    if (input.value.trim() === "") {
+        showMessage("Enter a number to search!");
+        return;
+    }
+
+    let value = Number(input.value);
+
+    if (!Number.isSafeInteger(value)) {
+        showMessage("Enter a valid number!");
+        return;
+    }
+
+    if (find(root, value)) {
+        showMessage(value + " found in BST!");
+    } else {
+        showMessage(value + " not found!");
+    }
+
+}
+
+
+// FIND MINIMUM NODE
+
+function minValue(node) {
+
+    while (node.left !== null) {
+        node = node.left;
+    }
+
+    return node;
+}
+
+
+// DELETE FUNCTION
+
+function remove(node, value) {
+
+    if (node === null) {
+        return null;
+    }
+
+    if (value < node.value) {
+
+        node.left = remove(node.left, value);
+
+    }
+
+    else if (value > node.value) {
+
+        node.right = remove(node.right, value);
+
+    }
+
+    else {
+
+        // Case 1: No left child
+
+        if (node.left === null) {
+            return node.right;
+        }
+
+        // Case 2: No right child
+
+        if (node.right === null) {
+            return node.left;
+        }
+
+        // Case 3: Two children
+
+        let temp = minValue(node.right);
+
+        node.value = temp.value;
+
+        node.right = remove(node.right, temp.value);
+
+    }
+
+    return node;
+}
+
+
+// DELETE BUTTON
+
+function deleteValue() {
+
+    let input = document.getElementById("value");
+
+    if (input.value.trim() === "") {
+        showMessage("Enter a number to delete!");
+        return;
+    }
+
+    let value = Number(input.value);
+
+    if (!Number.isSafeInteger(value)) {
+        showMessage("Enter a valid number!");
+        return;
+    }
+
+    if (!find(root, value)) {
+        showMessage(value + " not found!");
+        return;
+    }
+
+    root = remove(root, value);
+
+    showMessage("Deleted: " + value);
+
+    input.value = "";
+
+    displayTree();
+}
+
+
+// INORDER TRAVERSAL
+
+function inorderTraversal(node, result) {
+
+    if (node !== null) {
+
+        inorderTraversal(node.left, result);
+
+        result.push(node.value);
+
+        inorderTraversal(node.right, result);
+
+    }
+
+}
+
+
+// INORDER BUTTON
+
+function inorder() {
+
+    let result = [];
+
+    inorderTraversal(root, result);
+
+    document.getElementById("inorderResult").innerText =
+        "Inorder: " + result.join(" → ");
+
+}
+
+
+// MESSAGE
+
+function showMessage(message) {
+
+    document.getElementById("message").innerText = message;
+
+}
+
+
+// DRAW TREE
+
+function displayTree() {
+
+    let container = document.getElementById("treeContainer");
+
+    if (root === null) {
+
+        container.innerHTML = "Tree is empty";
+
+        return;
+    }
+
+    let nodes = [];
+    let index = 0;
+
+    // Give every node an X and Y position
+
+    function setPosition(node, depth) {
+
+        if (node === null) return;
+
+        setPosition(node.left, depth + 1);
+
+        node.x = 60 + index * 90;
+        node.y = 60 + depth * 100;
+
+        index++;
+
+        nodes.push(node);
+
+        setPosition(node.right, depth + 1);
+
+    }
+
+    setPosition(root, 0);
+
+    let width = Math.max(400, index * 90 + 60);
+
+    let maxY = Math.max(...nodes.map(n => n.y));
+
+    let height = maxY + 80;
+
+    let svg = `
+    <svg width="${width}" height="${height}"
+         viewBox="0 0 ${width} ${height}">
+    `;
+
+    // DRAW CONNECTING LINES
+
+    function drawLines(node) {
+
+        if (node === null) return;
+
+        if (node.left !== null) {
+
+            svg += `
+            <line class="tree-line"
+            x1="${node.x}" y1="${node.y}"
+            x2="${node.left.x}" y2="${node.left.y}" />
+            `;
+
+            drawLines(node.left);
+
+        }
+
+        if (node.right !== null) {
+
+            svg += `
+            <line class="tree-line"
+            x1="${node.x}" y1="${node.y}"
+            x2="${node.right.x}" y2="${node.right.y}" />
+            `;
+
+            drawLines(node.right);
+
+        }
+
+    }
+
+    drawLines(root);
+
+    // DRAW CIRCULAR NODES
+
+    nodes.forEach(node => {
+
+        svg += `
+        <circle class="node-circle"
+        cx="${node.x}"
+        cy="${node.y}"
+        r="28" />
+
+        <text class="node-text"
+        x="${node.x}"
+        y="${node.y}">
+        ${node.value}
+        </text>
+        `;
+
+    });
+
+    svg += "</svg>";
+
+    container.innerHTML = svg;
+
+}
+
+
+// ENTER KEY SUPPORT
+
+document.getElementById("value").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            insertValue();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

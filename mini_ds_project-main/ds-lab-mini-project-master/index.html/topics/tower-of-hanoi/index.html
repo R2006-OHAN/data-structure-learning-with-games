@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tower of Hanoi</title>
+<link rel="stylesheet" href="tower-of-hanoi.css">
+</head>
+<body>
+<h1>Tower of Hanoi</h1>
+<p>Move all disks from Tower A to Tower C.</p>
+
+<label>Number of disks:</label>
+<input type="number" id="disks" min="1" max="7" value="3">
+<button onclick="start()">Start Game</button>
+
+<h3 id="message">Minimum moves: 7 (for 3 disks)</h3>
+<div id="towers"></div>
+
+<a href="../../index.html">Back Home</a>
+<script src="tower-of-hanoi.js"></script>
+</body>
+</html>

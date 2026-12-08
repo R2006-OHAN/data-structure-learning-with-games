@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f8fc">
+    <title>DSA Game Arcade | DSA Visualizer</title>
+    <link rel="stylesheet" href="games.css">
+    <script src="games.js" defer></script>
+</head>
+<body>
+    <nav class="arcade-nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html">
+            <span class="brand-icon" aria-hidden="true">D</span>
+            <span>DSA <span class="brand-muted">Visualizer</span></span>
+        </a>
+        <a class="back-home" href="../index.html"><span aria-hidden="true">←</span> Back to lessons</a>
+    </nav>
+
+    <header class="arcade-hero">
+        <div class="hero-copy">
+            <span class="hero-kicker"><span class="spark" aria-hidden="true">✦</span> THE DSA GAME ARCADE</span>
+            <h1>Learn the rules.<br><span>Play the structure.</span></h1>
+            <p>Ten bite-sized challenges turn abstract data structures into hands-on games. Make a move, see what changes, and learn why.</p>
+            <a class="hero-cta" href="#game-library">Pick a game <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <span class="art-orbit orbit-one"></span>
+            <span class="art-orbit orbit-two"></span>
+            <span class="art-chip chip-stack">PUSH</span>
+            <span class="art-chip chip-queue">FIFO</span>
+            <span class="art-chip chip-tree">ROOT</span>
+            <span class="art-center">DSA<br><small>ARCADE</small></span>
+        </div>
+    </header>
+
+    <main class="arcade-main">
+        <section id="game-library" class="game-library" aria-labelledby="library-title">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">CHOOSE YOUR CHALLENGE</span>
+                    <h2 id="library-title">The game shelf</h2>
+                </div>
+                <span id="game-count" class="game-count">10 mini-games</span>
+            </div>
+            <div id="games-grid" class="games-grid"></div>
+        </section>
+
+        <section id="game-player" class="game-player" aria-labelledby="player-title" hidden>
+            <div class="player-heading">
+                <div>
+                    <span id="player-category" class="player-category"></span>
+                    <h2 id="player-title"></h2>
+                    <p id="player-description"></p>
+                </div>
+                <div class="player-actions">
+                    <button class="player-reset" type="button" data-action="reset-game">Restart</button>
+                    <button class="player-close" type="button" data-action="close-game">All games</button>
+                </div>
+            </div>
+            <div id="game-view" class="game-view"></div>
+        </section>
+
+        <aside class="learning-note">
+            <span class="note-icon" aria-hidden="true">?</span>
+            <p><strong>Made for learning, not speed.</strong> Each game explains the rule behind the move, so you can connect the play to the data structure.</p>
+            <a href="../index.html#topics">Browse visual lessons <span aria-hidden="true">→</span></a>
+        </aside>
+    </main>
+
+    <footer>
+        <a class="brand footer-brand" href="../index.html">
+            <span class="brand-icon" aria-hidden="true">D</span>
+            <span>DSA <span class="brand-muted">Visualizer</span></span>
+        </a>
+        <p>Learn a concept. Play it through.</p>
+    </footer>
+</body>
+</html>

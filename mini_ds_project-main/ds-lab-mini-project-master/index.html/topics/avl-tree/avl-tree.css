@@ -1,0 +1,82 @@
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #174ea6;
+}
+
+.controls {
+    margin: 25px;
+}
+
+input {
+    padding: 12px;
+    width: 180px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 5px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #174ea6;
+}
+
+#message {
+    color: #15803d;
+    min-height: 24px;
+}
+
+#tree {
+    width: 100%;
+    min-height: 400px;
+    overflow: auto;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin: 20px auto;
+}
+
+#tree svg {
+    display: block;
+    margin: auto;
+}
+
+.node-circle {
+    fill: #2563eb;
+    stroke: #174ea6;
+    stroke-width: 2;
+}
+
+.node-value {
+    fill: white;
+    font-size: 17px;
+    font-weight: bold;
+    text-anchor: middle;
+}
+
+.node-bf {
+    fill: white;
+    font-size: 11px;
+    text-anchor: middle;
+}
+
+.tree-line {
+    stroke: #555;
+    stroke-width: 2;
+}

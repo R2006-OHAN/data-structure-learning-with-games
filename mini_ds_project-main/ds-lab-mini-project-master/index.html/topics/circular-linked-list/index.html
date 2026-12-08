@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light Cycle | DSA Visualizer</title>
+    <link rel="stylesheet" href="circular-linked-list.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="../../index.html">DSA <span>Visualizer</span></a>
+        <a class="back-link" href="../../index.html">Back to learning</a>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow">A circular linked list in action</p>
+            <h1>Traffic Light Controller</h1>
+            <p>Each signal points to the next. The tail pointer returns to <strong id="intro-head">HEAD · Red</strong>, so the cycle can run again and again.</p>
+        </section>
+
+        <section class="traffic-demo" aria-label="Traffic light circular linked-list simulation">
+            <div class="visual-panel">
+                <div class="intersection">
+                    <div class="street-sign">
+                        <span class="signal-dot" aria-hidden="true"></span>
+                        <span>MAIN STREET</span>
+                        <small>TRAFFIC CONTROL</small>
+                    </div>
+                    <div class="skyline" aria-hidden="true">
+                        <span class="building building-one"></span>
+                        <span class="building building-two"></span>
+                        <span class="building building-three"></span>
+                    </div>
+                    <div class="traffic-pole" aria-label="Current traffic signal">
+                        <span class="pole-label">SIGNAL</span>
+                        <div class="light-housing" id="light-housing" aria-label="Current traffic signal"></div>
+                        <span class="signal-pole"></span>
+                        <span class="signal-base"></span>
+                    </div>
+                    <div class="road" aria-hidden="true">
+                        <span class="road-stripe"></span>
+                        <span class="road-car"></span>
+                        <span class="crosswalk"></span>
+                    </div>
+                    <div class="current-phase" aria-live="polite">
+                        <span class="phase-label">CURRENT SIGNAL</span>
+                        <strong id="current-signal-name">RED · STOP</strong>
+                        <span id="current-signal-action">Wait behind the line</span>
+                    </div>
+                </div>
+
+                <div class="cycle-panel">
+                    <div class="cycle-heading">
+                        <div>
+                            <span class="panel-tag">THE CIRCULAR LIST</span>
+                            <h2>Follow each next pointer</h2>
+                        </div>
+                        <span class="cycle-badge">LOOPS</span>
+                    </div>
+                    <p class="cycle-caption" id="cycle-caption">HEAD starts at Red. Follow the arrows in order:</p>
+                    <div id="signal-sequence" class="signal-sequence" role="list" aria-label="Traffic signal nodes"></div>
+                    <div class="return-link" aria-label="Tail next pointer returns to the head">
+                        <span class="head-target" id="head-target">HEAD · RED</span>
+                        <span class="return-arrow" aria-hidden="true">←</span>
+                        <span class="return-line" aria-hidden="true"></span>
+                        <span class="tail-target" id="tail-target">YELLOW.next</span>
+                    </div>
+                    <p class="loop-explanation"><strong>Why circular?</strong> The tail node’s <code>next</code> points back to the head node—not to NULL—so advancing from the last signal returns to the first.</p>
+                </div>
+            </div>
+
+            <aside class="control-panel">
+                <span class="panel-tag">SIGNAL CONTROLS</span>
+                <h2>Run the cycle</h2>
+                <p class="control-help">Advance one pointer at a time, or watch the list cycle automatically.</p>
+
+                <div class="signal-editor">
+                    <form id="add-signal-form" class="signal-operation">
+                        <label for="add-color">Add a color node</label>
+                        <div class="operation-row">
+                            <select id="add-color" aria-label="Color to add"></select>
+                            <button class="button button-add" type="submit">Add</button>
+                        </div>
+                    </form>
+                    <form id="remove-signal-form" class="signal-operation">
+                        <label for="remove-color">Remove a color node</label>
+                        <div class="operation-row">
+                            <select id="remove-color" aria-label="Color to remove"></select>
+                            <button class="button button-remove" type="submit">Remove</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="active-readout">
+                    <span class="readout-label">ACTIVE NODE</span>
+                    <strong id="active-node">Red · HEAD</strong>
+                    <span id="next-node">Next pointer → Green</span>
+                </div>
+
+                <button class="button button-advance" id="advance-button" type="button">Advance to next signal</button>
+                <div class="secondary-actions">
+                    <button class="button button-auto" id="auto-button" type="button">Start auto cycle</button>
+                    <button class="button button-reset" id="reset-button" type="button">Reset to Red</button>
+                </div>
+
+                <p id="message" class="message" role="status" aria-live="polite">Red is active. The cycle starts at HEAD.</p>
+
+                <div class="pointer-rule">
+                    <span class="rule-icon" aria-hidden="true">TAIL</span>
+                    <span><strong>Last node → first node</strong><br>There is no NULL at the end of this circular list.</span>
+                </div>
+                <p class="demo-note">Visual learning demo only. It does not control real traffic signals.</p>
+            </aside>
+        </section>
+    </main>
+
+    <script src="circular-linked-list.js"></script>
+</body>
+</html>
