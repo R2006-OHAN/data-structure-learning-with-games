@@ -34,7 +34,7 @@ function renderTopics(query = "") {
                 </div>
                 <div class="topic-meta">
                     <span class="topic-category">${topic.category}</span>
-                    <a class="topic-link" href="topics/${topic.folder}/index.html" aria-label="Explore ${topic.name} lesson">
+                    <a class="topic-link" href="ds-lab-mini-project-master/index.html/topics/${topic.folder}/index.html" aria-label="Explore ${topic.name} lesson">
                         Explore <span aria-hidden="true">→</span>
                     </a>
                 </div>
